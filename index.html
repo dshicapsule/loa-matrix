@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Capsule — LOA Compliance Reference</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2A4A;--teal:#0D7377;--teal-lt:#E8F5F0;--teal-dk:#085041;
+  --amber:#854F0B;--amber-lt:#FAEEDA;--red:#A32D2D;--red-lt:#FCEBEB;
+  --green:#3B6D11;--green-lt:#EAF3DE;--gray:#5F5E5A;--gray-lt:#F1EFE8;
+  --blue:#185FA5;--blue-lt:#E6F1FB;--border:#E5E7EB;--surface:#F8F9FB;--bg:#fff;
+  --text:#111;--muted:#6B7280;
+}
+body{font-family:system-ui,-apple-system,sans-serif;font-size:13.5px;color:var(--text);background:var(--surface);line-height:1.5}
+a{color:var(--teal)}
+
+/* TOP NAV */
+header{background:var(--navy);display:flex;align-items:center;padding:0 20px;height:50px;gap:20px;position:sticky;top:0;z-index:100}
+.brand{color:#fff;font-size:14px;font-weight:600;letter-spacing:.06em;flex-shrink:0}
+nav{display:flex;gap:2px;flex:1}
+nav a{color:rgba(255,255,255,.65);font-size:12.5px;padding:5px 11px;border-radius:6px;cursor:pointer;text-decoration:none;transition:all .15s;display:inline-block}
+nav a:hover,nav a.active{color:#fff;background:rgba(255,255,255,.13);text-decoration:none}
+.rev{font-size:11px;color:rgba(255,255,255,.4);white-space:nowrap}
+
+/* LAYOUT */
+.page{max-width:1180px;margin:0 auto;padding:24px 16px}
+section{display:none}section.on{display:block}
+h2{font-size:17px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.label{font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;display:block}
+
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fb{padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;font-size:12px;transition:all .15s}
+.fb:hover{border-color:var(--teal);color:var(--teal)}
+.fb.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* LEGEND */
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+.leg span{display:flex;align-items:center;gap:4px}
+.ok{color:#3B6D11;font-weight:700}.warn{color:#854F0B;font-weight:700}.bad{color:#A32D2D;font-weight:700}.na{color:#aaa}
+
+/* TABLE */
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;font-weight:500;font-size:11.5px;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#fafbfc}
+tr:hover td{background:#f0f4ff}
+td.center{text-align:center}
+
+/* CARDS / GAPS */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:18px}
+.gap{border-left:3px solid var(--amber);background:var(--amber-lt);border-radius:0 7px 7px 0;padding:10px 14px;margin-bottom:9px}
+.gap h4{color:var(--amber);font-size:12.5px;font-weight:600;margin-bottom:3px}
+.gap p{font-size:11.5px;color:#4a2e00;line-height:1.55}
+.cov{border-left:3px solid var(--green);background:var(--green-lt);border-radius:0 7px 7px 0;padding:10px 14px;margin-bottom:9px}
+.cov h4{color:var(--green);font-size:12.5px;font-weight:600;margin-bottom:3px}
+.cov p{font-size:11.5px;color:#1e3a08;line-height:1.55}
+.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:500;margin:1px 2px}
+.bg{background:var(--green-lt);color:var(--green)}
+.ba{background:var(--amber-lt);color:var(--amber)}
+.bb{background:var(--blue-lt);color:var(--blue)}
+.bn{background:var(--navy);color:#fff}
+.bgr{background:var(--gray-lt);color:var(--gray)}
+.note-row{font-size:10.5px;color:var(--amber);font-style:italic;margin-top:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CAPSULE</div>
+  <nav id="nav">
+    <a class="active" data-s="matrix">Audit matrix</a>
+    <a data-s="state">State law reference</a>
+    <a data-s="federal">Federal law</a>
+    <a data-s="gaps">Gaps &amp; recommendations</a>
+    <a data-s="docs">Document index</a>
+  </nav>
+  <div class="rev">Last reviewed: July 2026</div>
+</header>
+
+<div class="page">
+
+<!-- MATRIX -->
+<section class="on" id="matrix">
+  <h2>LOA leave type audit matrix</h2>
+  <p class="sub">Every leave type × worker type combination — what the employee receives, what they must do, and whether each touchpoint is consistent. State law compliance noted inline.</p>
+  <div class="filters" id="mf">
+    <button class="fb on" data-f="all">All</button>
+    <button class="fb" data-f="parental">Parental</button>
+    <button class="fb" data-f="medical">Medical</button>
+    <button class="fb" data-f="caregiver">Caregiver</button>
+    <button class="fb" data-f="ft">Full-time</button>
+    <button class="fb" data-f="pt">Part-time</button>
+    <button class="fb" data-f="gap">Has gap</button>
+  </div>
+  <div class="leg">
+    <span><span class="ok">✓</span> Consistent</span>
+    <span><span class="warn">▲</span> Minor gap</span>
+    <span><span class="bad">✗</span> Gap present</span>
+    <span><span class="na">–</span> N/A</span>
+  </div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="min-width:190px">Leave type &amp; worker</th>
+      <th style="min-width:90px">Pay chart</th>
+      <th style="min-width:190px">Documents attached</th>
+      <th style="min-width:200px">Employee action steps</th>
+      <th style="min-width:160px">State-specific notes</th>
+      <th style="width:54px">Quest.</th>
+      <th style="width:54px">Email</th>
+      <th style="width:54px">Summary</th>
+      <th style="width:54px">Re-gen</th>
+      <th style="width:54px">Overall</th>
+    </tr></thead>
+    <tbody id="mb"></tbody>
+  </table></div>
+</section>
+
+<!-- STATE LAW -->
+<section id="state">
+  <h2>State law reference</h2>
+  <p class="sub">Applicable laws and benefits for each state where Capsule has employees. Current system coverage and identified gaps are noted.</p>
+  <div class="filters" id="sf">
+    <button class="fb on" data-f="all">All states</button>
+    <button class="fb" data-f="pfl">Has paid family leave</button>
+    <button class="fb" data-f="dis">Has state disability</button>
+    <button class="fb" data-f="parallel">Parallel (SDI + STD)</button>
+    <button class="fb" data-f="gap">Has coverage gap</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="min-width:120px">State</th>
+      <th style="min-width:200px">Applicable laws</th>
+      <th style="min-width:160px">Disability (recovery)</th>
+      <th style="min-width:160px">Bonding / family leave pay</th>
+      <th style="min-width:160px">Job protection beyond FMLA</th>
+      <th style="min-width:180px">System handling</th>
+      <th style="width:60px">Gap</th>
+    </tr></thead>
+    <tbody id="sb"></tbody>
+  </table></div>
+</section>
+
+<!-- FEDERAL LAW -->
+<section id="federal">
+  <h2>Federal law requirements</h2>
+  <p class="sub">Employer obligations under FMLA, ADA, and PWFA with statutory citation and current system status.</p>
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="min-width:160px">Law &amp; regulation</th>
+      <th style="min-width:200px">Employer obligation</th>
+      <th style="min-width:120px">Timing requirement</th>
+      <th style="min-width:180px">System action</th>
+      <th style="width:70px">Status</th>
+    </tr></thead>
+    <tbody id="fb2"></tbody>
+  </table></div>
+</section>
+
+<!-- GAPS -->
+<section id="gaps">
+  <h2>Gaps &amp; recommendations</h2>
+  <p class="sub">Items not yet fully addressed, sorted by legal priority. P1 = potential compliance issue. P2 = state law accuracy. P3 = UX improvements.</p>
+  <div id="gc"></div>
+</section>
+
+<!-- DOCS -->
+<section id="docs">
+  <h2>Document index</h2>
+  <p class="sub">Every form used in the LOA process — when it's generated, who completes it, where it's returned, and its legal basis. Rows highlighted in amber are not yet implemented.</p>
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="min-width:180px">Document</th>
+      <th style="min-width:80px">Form #</th>
+      <th style="min-width:180px">Triggered when</th>
+      <th style="min-width:130px">Completed by</th>
+      <th style="min-width:110px">Returned to</th>
+      <th style="min-width:150px">Legal basis</th>
+      <th style="min-width:130px">Applies to</th>
+    </tr></thead>
+    <tbody id="db"></tbody>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+const V={ok:'<span class="ok">✓</span>',warn:'<span class="warn">▲</span>',bad:'<span class="bad">✗</span>',na:'<span class="na">–</span>'};
+
+const MATRIX=[
+  {cat:'parental',wt:'ft',label:'FT Parental — Birth (Capsule eligible)',
+   chart:'<span class="badge bg">SM or weekly</span>',
+   docs:'Leave summary, FMLA Notice, Repayment Agreement, WH-380-E',
+   steps:'Notify mgr (30d) → Sign &amp; return Repayment Agreement → Return WH-380-E (provider-completed) → File Sun Life STD → File state PFL/SDI per state',
+   state:'CA/RI: file SDI separately (parallel, both SDI+STD pay). NY/MA: Sun Life handles all. NJ: FLI separate at myleavebenefits.nj.gov. Others: direct state PFL filing.',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'parental',wt:'ft',label:'FT Parental — Non-birth / Adoption (Capsule eligible)',
+   chart:'<span class="badge bg">SM or weekly</span>',
+   docs:'Leave summary, FMLA Notice, Repayment Agreement, Proof of Bonding (action — employee provides)',
+   steps:'Notify mgr → Sign repayment → Submit Proof of Bonding within 30 days → File state PFL',
+   state:'No STD or SDI step. State PFL for bonding per state routing.',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'parental',wt:'ft',label:'FT Parental — Birth (NOT Capsule eligible, &lt;6 months)',
+   chart:'<span class="badge ba">State-only phases</span>',
+   docs:'Leave summary (not-eligible branch), FMLA Notice, WH-380-E',
+   steps:'Notify mgr → Return WH-380-E → File Sun Life STD → File state PFL',
+   state:'No Capsule top-up. STD + state benefits still apply. No Repayment Agreement (correctly excluded).',
+   q:'ok',em:'warn',su:'ok',rg:'ok',ov:'warn',
+   note:'Email checklist steps do not reflect ineligible status — shows same steps as eligible employee.'},
+  {cat:'parental',wt:'ft',label:'FT Parental — Non-birth (NOT Capsule eligible, &lt;6 months)',
+   chart:'<span class="badge ba">State-only phases</span>',
+   docs:'Leave summary (not-eligible branch), FMLA Notice',
+   steps:'Notify mgr → Submit Proof of Bonding → File state PFL',
+   state:'No Repayment Agreement. No STD.',
+   q:'ok',em:'warn',su:'ok',rg:'ok',ov:'warn',
+   note:'Same gap — email checklist does not note ineligibility.'},
+  {cat:'parental',wt:'pt',label:'PT Parental — Birth (FMLA eligible, CA / RI)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, WH-380-E (if FMLA eligible)',
+   steps:'Notify mgr → WH-380-E (if FMLA eligible) → File CA SDI (no min-hours, edd.ca.gov, 9–49 days) → File CA PFL (bonding, edd.ca.gov, 41 days) → Confirm CFRA hours eligibility',
+   state:'CA SDI + CA PFL available with no minimum-hours requirement. CFRA (5+ employer threshold) provides job protection. PWFA covers pregnancy accommodations regardless of tenure.',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'parental',wt:'pt',label:'PT Parental — Birth (FMLA eligible, other PFL state)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, WH-380-E (if FMLA eligible)',
+   steps:'Notify mgr → WH-380-E (if FMLA eligible) → File state PFL (no min-hours) → Confirm FMLA hours eligibility with People Ops',
+   state:'State PFL available with no minimum-hours requirement. FMLA job protection depends on 1,250-hour check (confirmed by People Ops).',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'parental',wt:'pt',label:'PT Parental — Non-birth (any PFL state)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, Proof of Bonding (action)',
+   steps:'Notify mgr → Proof of Bonding (30 days) → File state PFL (no min-hours) → Confirm FMLA/CFRA eligibility with People Ops',
+   state:'State PFL no-min-hours rule. CFRA (CA) or FMLA job protection based on actual hours.',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'parental',wt:'pt',label:'PT Parental — Birth or Non-birth (no PFL state)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice',
+   steps:'Notify mgr → Confirm FMLA hours eligibility with People Ops',
+   state:'No state PFL. Leave unpaid beyond any Capsule-provided benefit (PT not eligible). FMLA/CFRA job protection only if 1,250-hour threshold met.',
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
+  {cat:'medical',wt:'ft',label:'FT Medical — own health condition (&gt;1 week)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, WH-380-E',
+   steps:'Notify mgr → File Sun Life STD (Sun Life coordinates cert) → Also file CA SDI separately (CA only, parallel) → Return WH-380-E to People Ops for FMLA designation',
+   state:'CA: file CA SDI separately at edd.ca.gov (parallel program, both pay). NY/MA: Sun Life handles state. HI: People Ops initiates TDI (DB-5 form). NJ: Sun Life handles TDI.',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+  {cat:'medical',wt:'ft',label:'FT Medical — own health condition (&lt;1 week)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice',
+   steps:'Use accrued sick/PTO in Rippling — no STD (1-week elimination period). No cert needed. Re-submit this form if leave extends beyond 1 week.',
+   state:'No state disability programs cover &lt;1 week. FMLA may not apply (serious health condition threshold).',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+  {cat:'medical',wt:'pt',label:'PT Medical — own health condition (&gt;1 week)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, ADA Accommodation Cert',
+   steps:'Notify mgr → Apply for ADA accommodations through Sun Life → CA: file CA SDI separately if CASDI on paystub (no min-hours) → Confirm FMLA hours eligibility',
+   state:'No STD for PT. CA SDI may cover PT employees who paid into CASDI — no minimum-hours requirement. ADA interactive process via Sun Life.',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+  {cat:'medical',wt:'pt',label:'PT Medical — own health condition (&lt;1 week)',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice',
+   steps:'Use accrued sick/PTO in Rippling — no ADA filing needed for this duration.',
+   state:'No state disability for &lt;1 week. FMLA typically requires 3+ consecutive days for serious health condition.',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+  {cat:'caregiver',wt:'ft',label:'FT Caregiver — qualifying family member',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice, WH-380-F',
+   steps:'Notify mgr → File state PFL (caregiver) → WH-380-F: family member\'s provider completes, return to People Ops → Confirm FMLA relationship eligibility (spouse/child/parent)',
+   state:'FMLA covers spouse/child/parent. CFRA (CA) covers domestic partners, siblings, grandparents. State PFL covers most qualifying relationships. No Capsule pay supplement.',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+  {cat:'caregiver',wt:'pt',label:'PT Caregiver — qualifying family member',
+   chart:V.na,
+   docs:'Leave summary, FMLA Notice',
+   steps:'Notify mgr → File state PFL (no min-hours, if available) → Confirm FMLA/CFRA eligibility based on actual hours with People Ops',
+   state:'State PFL for caregiving available without minimum-hours in most states. CFRA (CA) provides broader family coverage than FMLA.',
+   q:'ok',em:'ok',su:'ok',rg:V.na,ov:'ok'},
+];
+
+const STATE=[
+  {st:'California',cats:['pfl','dis','parallel'],
+   laws:['FMLA (29 CFR §825)','CFRA (Gov. Code §12945.2, 5+ employers)','CA PDL (Gov. Code §12945, up to 4 months)','CA SDI (UI Code §2601+)','CA PFL (UI Code §3300+)'],
+   dis:'CA SDI — 70% up to $1,765/wk<br>File edd.ca.gov within 9–49 days',
+   pfl:'CA PFL — 70% up to $1,765/wk, 8 weeks bonding<br>File edd.ca.gov within 41 days',
+   job:'CFRA: 12 wks (5+ employers, domestic partners, broader family)<br>PDL: up to 4 additional months pregnancy disability',
+   sys:'SDI parallel (both SDI+STD pay independently). CA PFL callout with filing URL. CFRA note for PT employees.',
+   gap:true,gapnote:'CA PDL (up to 4 months pregnancy disability) not explicitly mentioned for FT birth parents. CFRA not explicitly flagged for FT employees.'},
+  {st:'Colorado',cats:['pfl'],
+   laws:['FMLA','CO FAMLI (C.R.S. §8-13.3-501+)'],
+   dis:'No state disability program',
+   pfl:'CO FAMLI — 90%/50% up to $1,381/wk, 12 weeks<br>File famli.colorado.gov',
+   job:'FMLA only (50+ employers)',
+   sys:'CO FAMLI callout with filing link and deadline.',gap:false},
+  {st:'Connecticut',cats:['pfl'],
+   laws:['FMLA','CT PFML (C.G.S. §31-49e+)','CT FMLA (C.G.S. §31-51kk, 3+ employers, 16 wks)'],
+   dis:'No state disability program',
+   pfl:'CT PFML — 95%/60% up to $1,016/wk, 12 weeks<br>File ctpaidleave.org within 30 days',
+   job:'CT FMLA: 3+ employers, 1 yr, up to 16 weeks in 24 months (broader than federal)',
+   sys:'CT PFML callout with filing link.',gap:true,gapnote:'CT FMLA (3+ employer threshold, 16 weeks) not mentioned — significantly broader than federal FMLA.'},
+  {st:'Delaware',cats:['pfl'],
+   laws:['FMLA','DE Paid Leave (HB 1, effective Jan 2026)'],
+   dis:'No state disability',
+   pfl:'DE Paid Leave — 80% up to $900/wk, 12 weeks<br>File dol.delaware.gov (NEW 2026)',
+   job:'FMLA only',
+   sys:'DE Paid Leave callout marked NEW 2026.',gap:false},
+  {st:'District of Columbia',cats:['pfl'],
+   laws:['FMLA','DC FMLA (D.C. Code §32-501+, 20+ employers, 16 wks)','DC PFL (D.C. Code §32-541.01+)'],
+   dis:'No state disability',
+   pfl:'DC PFL — 90%/50% up to $1,190/wk, 12 weeks<br>File dcpaidfamilyleave.dc.gov',
+   job:'DC FMLA: 20+ employers, 1 yr/1,000 hrs, up to 16 wks family + 16 wks medical (broader than federal)',
+   sys:'DC PFL callout with filing link.',gap:true,gapnote:'DC FMLA (20+ employer threshold, up to 32 weeks total) not addressed separately from federal FMLA.'},
+  {st:'Hawaii',cats:['dis'],
+   laws:['FMLA','HI TDI (HRS §392, DB-5 form)','HI FLL (HRS §398, 100+ employers, 4 weeks)'],
+   dis:'HI TDI — 58% up to $871/wk<br>People Ops initiates via carrier (DB-5)',
+   pfl:'No state PFL',
+   job:'HI FLL: 100+ employers, 6 months, up to 4 weeks unpaid family leave',
+   sys:'HI TDI flagged; People Ops initiates.',gap:true,gapnote:'HI FLL (100+ employers) not mentioned. DB-271S employee notification form not specified.'},
+  {st:'Maine',cats:['pfl'],
+   laws:['FMLA','ME PFML (Pub. L. 2023 ch. 412, effective May 2026)'],
+   dis:'No state disability',
+   pfl:'ME PFML — 90% up to $1,199/wk, 12 weeks<br>File maine.gov/pfml (NEW May 2026)',
+   job:'FMLA only',
+   sys:'ME PFML callout marked NEW 2026.',gap:false},
+  {st:'Massachusetts',cats:['pfl','dis'],
+   laws:['FMLA','MA PFML (M.G.L. c. 175M, Sun Life handles all)'],
+   dis:'MA PFML (disability) — 80%/50% up to $1,230/wk<br>Via Sun Life — no separate state filing',
+   pfl:'MA PFML (bonding) — 80%/50% up to $1,230/wk, 12 weeks<br>Via Sun Life — no separate filing',
+   job:'FMLA only (MA PFML includes its own job protection)',
+   sys:'All MA PFML claims via Sun Life. No separate state filing needed. Policy 984056.',gap:false},
+  {st:'Minnesota',cats:['pfl','dis'],
+   laws:['FMLA','MN Paid Leave (Minn. Stat. §268B, effective Jan 2026)','MN Parenting Leave Act (Minn. Stat. §181.941, 21+ employers)'],
+   dis:'MN Paid Leave — 90%/50% up to $1,423/wk<br>File paidleave.mn.gov (NEW 2026)',
+   pfl:'MN Paid Leave — 90%/50% up to $1,423/wk, 12 weeks<br>File paidleave.mn.gov',
+   job:'MN Parenting Leave Act: 21+ employers, 12 months, up to 12 weeks unpaid',
+   sys:'MN Paid Leave callout marked NEW 2026.',gap:true,gapnote:'MN Parenting Leave Act (21+ employers) not separately mentioned.'},
+  {st:'New Jersey',cats:['pfl','dis'],
+   laws:['FMLA','NJ TDI (N.J.S.A. 43:21-25+, via Sun Life)','NJ FLI (N.J.S.A. 43:21-39.1+, employee files)','NJ NJFLA (N.J.S.A. 34:11B, 30+ employers)'],
+   dis:'NJ TDI — 85% up to $1,119/wk<br>Via Sun Life (auto-initiated, policy 984062)',
+   pfl:'NJ FLI — 85% up to $1,119/wk, 12 weeks<br>Employee files myleavebenefits.nj.gov within 30 days',
+   job:'NJ NJFLA: 30+ employers, 1 yr, 12 weeks family leave (concurrent with FMLA)',
+   sys:'NJ TDI via Sun Life (policy 984062). NJ FLI separate filing callout.',gap:false},
+  {st:'New York',cats:['pfl','dis'],
+   laws:['FMLA','NY DBL (Workers Comp Law §200+, via Sun Life)','NY PFL (Workers Comp Law §200-A+, via Sun Life)'],
+   dis:'NY DBL — 50% up to $170/wk<br>Via Sun Life (auto-initiated)',
+   pfl:'NY PFL — 67% up to $1,229/wk, 12 weeks<br>Via Sun Life — no separate state filing',
+   job:'FMLA only (NY PFL includes job protection for bonding)',
+   sys:'All NY claims via Sun Life. No separate state filing.',gap:false},
+  {st:'Oregon',cats:['pfl'],
+   laws:['FMLA','OR Paid Leave (ORS §657B, file within 30 days)','OFLA (ORS §659A.150+, 25+ employers, 12 weeks)'],
+   dis:'No separate disability (OR Paid Leave covers both)',
+   pfl:'OR Paid Leave — 100%/60% up to $1,637/wk, 12 weeks<br>File paidleave.oregon.gov within 30 days',
+   job:'OFLA: 25+ employers, 1 yr/1,250 hrs, 12 weeks job-protected (concurrent with OR Paid Leave, covers broader family)',
+   sys:'OR Paid Leave callout with filing URL.',gap:true,gapnote:'OFLA (25+ employers, broader family coverage than FMLA) not explicitly mentioned alongside OR Paid Leave.'},
+  {st:'Rhode Island',cats:['pfl','dis','parallel'],
+   laws:['FMLA','RI TDI (R.I. Gen. Laws §28-39+)','RI TCI (R.I. Gen. Laws §28-41-34+)'],
+   dis:'RI TDI — 60% up to $1,103/wk<br>File dlt.ri.gov',
+   pfl:'RI TCI — 60% up to $1,103/wk, 8 weeks bonding<br>File dlt.ri.gov',
+   job:'FMLA only',
+   sys:'RI TDI + STD parallel (both pay independently). RI TCI bonding callout.',gap:false},
+  {st:'Washington',cats:['pfl'],
+   laws:['FMLA','WA PFML (RCW §50A, file paidleave.wa.gov)','WA FLA (RCW §49.78, concurrent with WA PFML)'],
+   dis:'No separate disability (WA PFML covers both)',
+   pfl:'WA PFML — 90%/50% up to $1,647/wk, 12 weeks<br>File paidleave.wa.gov',
+   job:'WA FLA: 50+ employers, 12 months/1,250 hrs — concurrent with WA PFML',
+   sys:'WA PFML callout. WA FLA runs concurrent (same eligibility).',gap:false},
+  {st:'All other states',cats:[],
+   laws:['FMLA (50+ employers, 12 months, 1,250 hrs, 12 weeks)'],
+   dis:'No state disability program',
+   pfl:'No state PFL — leave unpaid by state',
+   job:'FMLA only if employer meets 50-employee threshold',
+   sys:'Employees notified no state filing required. Leave unpaid beyond Capsule-provided benefit.',gap:false},
+];
+
+const FEDERAL=[
+  {law:'FMLA 29 CFR §825.300',ob:'Provide Notice of Eligibility (WH-381)',time:'Within 5 business days of leave request',sys:'FMLA Notice PDF auto-generated from template and attached to confirmation email',st:'ok'},
+  {law:'FMLA 29 CFR §825.300',ob:'Provide Rights & Responsibilities notice (included in WH-381)',time:'Same as Notice of Eligibility (same document)',sys:'Included in FMLA Notice PDF — sections 3+ cover rights and responsibilities',st:'ok'},
+  {law:'FMLA 29 CFR §825.305',ob:'Request medical certification (WH-380-E for employee; WH-380-F for family member)',time:'Within 5 days of leave request; employee has 15 calendar days to return cert',sys:'WH-380-E: attached for FT medical, birth parental (FT or FMLA-eligible PT). WH-380-F: attached for caregiver (FT and PT). 15-day deadline shown in FMLA Notice section 2.',st:'ok'},
+  {law:'FMLA 29 CFR §825.301',ob:'Provide FMLA Designation Notice (WH-382) after reviewing cert',time:'Within 5 business days of receiving sufficient information',sys:'NOT IMPLEMENTED. System sends eligibility notice at submission but not designation notice after cert review. This is a downstream step.',st:'bad'},
+  {law:'FMLA 29 CFR §825.208',ob:'Maintain employee health benefits on same conditions during leave',time:'Throughout entire leave period',sys:'Covered in FMLA Notice (Section 3) and Repayment Agreement (explains premium responsibilities)',st:'ok'},
+  {law:'ADA 29 CFR §1630',ob:'Engage in interactive accommodation process when employee has disability',time:'Upon request or when disability is apparent',sys:'PT medical employees directed to Sun Life ADA process. ADA cert attached. Interactive process handled by Sun Life.',st:'ok'},
+  {law:'PWFA 42 U.S.C. §2000gg',ob:'Provide reasonable accommodation for pregnancy regardless of hours/tenure',time:'Upon request',sys:'PWFA callout shown to all PT birth parent employees in questionnaire, leave summary, and email checklist.',st:'ok'},
+  {law:'USERRA 38 U.S.C. §4301+',ob:'Military leave protections; qualifying exigency cert (WH-384); military caregiver cert (WH-385)',time:'Upon leave request',sys:'NOT IMPLEMENTED. Cert form IDs defined in system code but no military leave type in questionnaire and no routing.',st:'bad'},
+  {law:'ERISA §606 / COBRA',ob:'Notice of continuation coverage rights',time:'Within 14 days of qualifying event',sys:'Handled separately by HR/benefits admin — not in LOA submission system',st:'na'},
+  {law:'PUMP Act 29 U.S.C. §207(r)',ob:'Provide break time and space for nursing employees',time:'Upon return from parental leave',sys:'HR accommodation — not in LOA submission system',st:'na'},
+];
+
+const GAPS=[
+  {p:'P1 — Legal compliance',items:[
+    {title:'FMLA Designation Notice (WH-382) — not implemented',text:'Federal FMLA (29 CFR §825.301) requires employers to designate leave and notify the employee within 5 business days of receiving sufficient information. Our system sends the Notice of Eligibility (WH-381) at submission, but the Designation Notice must follow after the medical cert is reviewed by People Ops. Recommendation: add a "Send FMLA Designation Notice" trigger in the LOA Master that fires after cert review and sends WH-382 with the designation decision.',gap:true},
+    {title:'Military leave — WH-384/WH-385 not routed',text:'USERRA and FMLA both cover military-connected leave (qualifying exigency and military caregiver). The cert form IDs are defined in the system code but there is no military leave type in the questionnaire and no routing path. Recommendation: add military leave as a leave reason with routing to the correct cert type.',gap:true},
+  ]},
+  {p:'P2 — State law accuracy',items:[
+    {title:'CA PDL (Pregnancy Disability Leave) — not mentioned for FT CA birth parents',text:'California PDL (Gov. Code §12945) provides up to 4 months of job-protected disability leave for pregnancy-related conditions. PDL runs concurrent with FMLA (first 12 weeks) but can extend beyond it. A FT CA birth parent may have: 4 months PDL + 12 additional weeks CFRA bonding leave. Our system only shows the 16-week FMLA/CFRA window. Recommendation: add a CA-specific PDL note to the questionnaire results and leave summary for FT CA birth parents.',gap:true},
+    {title:'CFRA not mentioned for FT CA employees',text:'We correctly mention CFRA for PT CA employees, but FT CA employees also have CFRA protections that extend beyond federal FMLA: applies to employers with only 5+ employees (vs. 50+), covers domestic partners, siblings, grandparents, and grandchildren. Recommendation: add a CA-specific CFRA note in the questionnaire and leave summary for FT CA parental employees.',gap:true},
+    {title:'CT FMLA (3+ employer threshold) — not mentioned',text:'Connecticut\'s own FMLA (C.G.S. §31-51kk) covers employers with only 3+ employees and provides up to 16 weeks in 24 months — significantly broader than federal FMLA. CT employees at Capsule have stronger protections than what we currently communicate. Recommendation: add CT FMLA note alongside CT PFML for CT employees.',gap:true},
+    {title:'DC FMLA — not addressed separately from federal FMLA',text:'DC\'s own FMLA (D.C. Code §32-501) covers employers with 20+ employees and provides up to 16 weeks family + 16 weeks medical leave (vs. federal 12 weeks). DC employees have significantly broader protections. Recommendation: add DC-FMLA note for DC-based employees.',gap:true},
+    {title:'OR OFLA (Oregon Family Leave Act) — not mentioned',text:'Oregon employees have both OR Paid Leave (paid benefits, covered) and OFLA (ORS §659A.150, job protection, 25+ employers, 12 weeks). OFLA covers broader family relationships than FMLA. Both run concurrently. Recommendation: add OFLA mention for OR employees noting broader family coverage.',gap:true},
+    {title:'HI TDI — DB-271S notice form not specified',text:'Hawaii law requires employers to provide employees with a specific DB-271S notice of TDI rights. Our system says "Contact People Ops to initiate TDI" but does not specify this notification requirement. Recommendation: ensure People Ops provides the DB-271S form when initiating TDI on behalf of HI employees.',gap:true},
+    {title:'MN Parenting Leave Act (21+ employers) — not mentioned',text:'Minnesota\'s Parenting Leave Act (Minn. Stat. §181.941) covers employers with 21+ employees and provides up to 12 weeks of unpaid leave, separate from MN Paid Leave. Recommendation: if Capsule has 21+ MN employees, add MNPLA mention.',gap:true},
+  ]},
+  {p:'P3 — System UX improvements',items:[
+    {title:'FT parental not-eligible email body — no ineligibility callout',text:'For FT parental employees with <6 months tenure, the email body checklist shows the same action steps as eligible employees. The leave summary correctly shows an amber "not yet eligible" section, but the email body does not reflect this status. Recommendation: add a capsuleParentalElig check in buildActionChecklistEmail to show a callout at the top for not-eligible employees.',gap:true},
+    {title:'Intermittent FMLA leave — not supported',text:'The system handles block leave only. Intermittent or reduced-schedule FMLA (29 CFR §825.202) is not addressed. Recommendation: add intermittent leave as an option and adapt the notification flow.',gap:true},
+    {title:'Short-term leave Rippling redirect — covered',text:'Medical leaves under 1 week correctly redirect to Rippling accrued sick/PTO across questionnaire, email, and leave summary. STD elimination period is correctly noted. ADA/cert steps are suppressed for short duration.',gap:false},
+    {title:'PT FMLA eligibility using actual hours — covered',text:'Census col AA (actual FMLA hours) is fetched from the census lookup and displayed on the questionnaire. PT employees with 1,250+ hours see green "FMLA eligible" vs amber "unlikely to meet threshold" for those below.',gap:false},
+    {title:'Parallel-state SDI notice (CA, RI) — covered',text:'Questionnaire, email body, and leave summary all correctly notify CA/RI employees that SDI and STD pay independently and must each be filed separately, with correct URLs and deadlines.',gap:false},
+    {title:'Medical/caregiver leave email routing — now correct',text:'Medical and caregiver leaves now route through the same sendPayChartEmail pipeline as parental leave, receiving the full leave summary PDF, FMLA Notice, cert forms, and the correct action checklist email body.',gap:false},
+  ]},
+];
+
+const DOCS=[
+  ['FMLA Notice of Eligibility & Rights','WH-381','All qualifying leave submissions (parental, medical, caregiver)','Auto-generated by system from WHD template','Employee (read-only, no return required)','29 CFR §825.300 — required within 5 business days','FT and PT all leave types'],
+  ['Employee Medical Certification','WH-380-E','FT medical (>1 wk); birth parental FT or FMLA-eligible PT','Employee\'s healthcare provider completes and signs','Return to People Ops via email reply','29 CFR §825.305 — 15 calendar days to return','FT medical; birth parental (FT or FMLA-eligible PT)'],
+  ['Family Member Medical Certification','WH-380-F','Caregiver leave (FT and PT)','Family member\'s healthcare provider','Return to People Ops via email reply','29 CFR §825.305','FT and PT caregiver'],
+  ['ADA Accommodation Cert','Internal / Sun Life','PT medical leave >1 week','Employee + Sun Life interactive process','Sun Life (process managed externally)','42 U.S.C. §12101 (ADA); EEOC Guidance','PT medical only'],
+  ['Healthcare Benefit Repayment Agreement','Capsule internal','FT parental — Capsule eligible only (≥6 months)','Employee signs and returns','Return to People Ops via email reply','ERISA health premium maintenance during unpaid leave','FT parental, Capsule eligible only'],
+  ['Leave Request Summary','Capsule internal PDF','All qualifying leave submissions (auto-generated)','Auto-generated from submitted form data','N/A — sent to employee for reference','Capsule internal process','All leave types, FT and PT'],
+  ['Leave Pay Chart','Capsule internal PDF','FT parental employees only','Auto-generated from Rippling census data','N/A — sent to employee for reference','Capsule internal process','FT parental only'],
+  ['FMLA Designation Notice ⚠','WH-382','After cert is reviewed and leave is designated as FMLA','Generated by employer after cert review','Employee (notification of FMLA status)','29 CFR §825.301 — within 5 business days of sufficient info — NOT YET IMPLEMENTED','All FMLA-qualifying leave'],
+  ['Military Qualifying Exigency Cert ⚠','WH-384','Military qualifying exigency leave','Employee and documentation','People Ops','29 CFR §825.309 — NOT YET IMPLEMENTED','Military qualifying exigency — leave type not in questionnaire'],
+  ['Military Caregiver Cert ⚠','WH-385','Military caregiver leave','Healthcare provider + service member','People Ops','29 CFR §825.310 — NOT YET IMPLEMENTED','Military caregiver — leave type not in questionnaire'],
+];
+
+function buildMatrix(f){
+  const tb=document.getElementById('mb');tb.innerHTML='';
+  MATRIX.filter(r=>{
+    if(f==='all')return true;if(f==='parental')return r.cat==='parental';
+    if(f==='medical')return r.cat==='medical';if(f==='caregiver')return r.cat==='caregiver';
+    if(f==='ft')return r.wt==='ft';if(f==='pt')return r.wt==='pt';
+    if(f==='gap')return r.ov==='warn'||r.ov==='bad';return true;
+  }).forEach(r=>{
+    const iv=x=>({ok:V.ok,warn:V.warn,bad:V.bad}[x]||x);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:500">${r.label}${r.note?`<div class="note-row">${r.note}</div>`:''}</td>`
+      +`<td>${r.chart}</td><td style="font-size:11.5px">${r.docs}</td>`
+      +`<td style="font-size:11.5px">${r.steps}</td><td style="font-size:11.5px">${r.state}</td>`
+      +`<td class="center">${iv(r.q)}</td><td class="center">${iv(r.em)}</td>`
+      +`<td class="center">${iv(r.su)}</td><td class="center">${iv(r.rg)}</td>`
+      +`<td class="center">${iv(r.ov)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function buildState(f){
+  const tb=document.getElementById('sb');tb.innerHTML='';
+  STATE.filter(s=>{
+    if(f==='all')return true;if(f==='pfl')return s.cats.includes('pfl');
+    if(f==='dis')return s.cats.includes('dis');if(f==='parallel')return s.cats.includes('parallel');
+    if(f==='gap')return s.gap;return true;
+  }).forEach(s=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:500;white-space:nowrap">${s.st}</td>`
+      +`<td style="font-size:11px">${s.laws.map(l=>'<div>'+l+'</div>').join('')}</td>`
+      +`<td style="font-size:11px">${s.dis}</td><td style="font-size:11px">${s.pfl}</td>`
+      +`<td style="font-size:11px">${s.job}</td>`
+      +`<td style="font-size:11px">${s.sys}${s.gap&&s.gapnote?'<div class="note-row">'+s.gapnote+'</div>':''}</td>`
+      +`<td class="center">${s.gap?V.warn:V.ok}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function buildFederal(){
+  const tb=document.getElementById('fb2');tb.innerHTML='';
+  FEDERAL.forEach(r=>{
+    const tr=document.createElement('tr');
+    const notImpl=r.sys.includes('NOT IMPLEMENTED');
+    if(notImpl)tr.style.background='#fffbf0';
+    tr.innerHTML=`<td style="font-weight:500;font-size:11.5px">${r.law}</td>`
+      +`<td style="font-size:11.5px">${r.ob}</td><td style="font-size:11.5px">${r.time}</td>`
+      +`<td style="font-size:11.5px">${r.sys}</td>`
+      +`<td class="center">${r.st==='ok'?V.ok:r.st==='bad'?V.bad:V.na}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function buildGaps(){
+  let h='';
+  GAPS.forEach(g=>{
+    h+=`<div class="card"><span class="label">${g.p}</span>`;
+    g.items.forEach(i=>{
+      if(i.gap){h+=`<div class="gap"><h4>${i.title}</h4><p>${i.text}</p></div>`;}
+      else{h+=`<div class="cov"><h4>${i.title}</h4><p>${i.text}</p></div>`;}
+    });
+    h+='</div>';
+  });
+  document.getElementById('gc').innerHTML=h;
+}
+
+function buildDocs(){
+  const tb=document.getElementById('db');tb.innerHTML='';
+  DOCS.forEach(d=>{
+    const tr=document.createElement('tr');
+    const notImpl=d[0].includes('⚠');
+    if(notImpl)tr.style.background='#fffbf0';
+    tr.innerHTML=d.map((v,i)=>`<td style="font-size:11.5px${i===0?';font-weight:500':''}">${v}</td>`).join('');
+    tb.appendChild(tr);
+  });
+}
+
+buildMatrix('all');buildState('all');buildFederal();buildGaps();buildDocs();
+
+document.getElementById('mf').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;
+  document.querySelectorAll('#mf .fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');buildMatrix(b.dataset.f);
+});
+document.getElementById('sf').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;
+  document.querySelectorAll('#sf .fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');buildState(b.dataset.f);
+});
+
+document.getElementById('nav').addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;e.preventDefault();
+  document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  a.classList.add('active');
+  document.getElementById(a.dataset.s).classList.add('on');
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

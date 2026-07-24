@@ -77,6 +77,7 @@ td.center{text-align:center}
     <a class="active" data-s="matrix">Audit matrix</a>
     <a data-s="state">State law reference</a>
     <a data-s="federal">Federal law</a>
+    <a data-s="fmla">FMLA eligibility</a>
     <a data-s="gaps">Gaps &amp; recommendations</a>
     <a data-s="docs">Document index</a>
   </nav>
@@ -162,6 +163,49 @@ td.center{text-align:center}
   </table></div>
 </section>
 
+<!-- FMLA ELIGIBILITY -->
+<section id="fmla">
+  <h2>FMLA eligibility impact matrix</h2>
+  <p class="sub">How FMLA eligibility (or ineligibility) changes what the employee receives and what action steps apply. Eligibility is determined by two thresholds: 12 months of employment AND 1,250 hours worked in the past 12 months.</p>
+
+  <div class="card" style="margin-bottom:18px">
+    <span class="label">How eligibility is determined in the system</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12.5px">
+      <div style="background:var(--green-lt);border-radius:8px;padding:12px 14px">
+        <div style="font-weight:600;color:var(--green);margin-bottom:4px">FMLA Eligible</div>
+        <div style="color:#1e3a08">12+ months employment<br>AND 1,250+ hours worked (Census col AA)<br><br>LOA Master col M = "Yes"<br>FMLA Notice: "You are eligible…"</div>
+      </div>
+      <div style="background:var(--amber-lt);border-radius:8px;padding:12px 14px">
+        <div style="font-weight:600;color:var(--amber);margin-bottom:4px">Not eligible — hours threshold</div>
+        <div style="color:#4a2e00">12+ months employment<br>BUT hours worked &lt; 1,250<br><br>LOA Master col M = "No" (hours)<br>FMLA Notice: "Not eligible — 1,250 hrs"</div>
+      </div>
+      <div style="background:var(--amber-lt);border-radius:8px;padding:12px 14px">
+        <div style="font-weight:600;color:var(--amber);margin-bottom:4px">Not eligible — tenure threshold</div>
+        <div style="color:#4a2e00">Employment &lt; 12 months<br><br>LOA Master col M = "No" (tenure)<br>FMLA Notice: "Not eligible — 1-year service"</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--muted)">Notes: If hours in Census col AA = 0 (not tracked), system assumes eligible for FMLA notice purposes. If both thresholds are confirmed met but tracker shows "No" (stale data), system auto-corrects col M to "Yes". PT employees also see actual hours on the questionnaire submission screen.</div>
+  </div>
+
+  <div class="filters" id="ff">
+    <button class="fb on" data-f="all">All leave types</button>
+    <button class="fb" data-f="parental">Parental</button>
+    <button class="fb" data-f="medical">Medical</button>
+    <button class="fb" data-f="caregiver">Caregiver</button>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="min-width:170px">Leave type &amp; worker</th>
+      <th style="min-width:220px">FMLA eligible (both thresholds met)</th>
+      <th style="min-width:220px">Not eligible — hours not met (tenure OK)</th>
+      <th style="min-width:220px">Not eligible — tenure not met (&lt;12 months)</th>
+      <th style="min-width:160px">Job protection impact</th>
+    </tr></thead>
+    <tbody id="fmb"></tbody>
+  </table></div>
+</section>
+
 <!-- GAPS -->
 <section id="gaps">
   <h2>Gaps &amp; recommendations</h2>
@@ -210,15 +254,13 @@ const MATRIX=[
    docs:'Leave summary (not-eligible branch), FMLA Notice, WH-380-E',
    steps:'Notify mgr → Return WH-380-E → File Sun Life STD → File state PFL',
    state:'No Capsule top-up. STD + state benefits still apply. No Repayment Agreement (correctly excluded).',
-   q:'ok',em:'warn',su:'ok',rg:'ok',ov:'warn',
-   note:'Email checklist steps do not reflect ineligible status — shows same steps as eligible employee.'},
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
   {cat:'parental',wt:'ft',label:'FT Parental — Non-birth (NOT Capsule eligible, &lt;6 months)',
    chart:'<span class="badge ba">State-only phases</span>',
    docs:'Leave summary (not-eligible branch), FMLA Notice',
    steps:'Notify mgr → Submit Proof of Bonding → File state PFL',
    state:'No Repayment Agreement. No STD.',
-   q:'ok',em:'warn',su:'ok',rg:'ok',ov:'warn',
-   note:'Same gap — email checklist does not note ineligibility.'},
+   q:'ok',em:'ok',su:'ok',rg:'ok',ov:'ok'},
   {cat:'parental',wt:'pt',label:'PT Parental — Birth (FMLA eligible, CA / RI)',
    chart:V.na,
    docs:'Leave summary, FMLA Notice, WH-380-E (if FMLA eligible)',
@@ -500,6 +542,73 @@ function buildDocs(){
     tb.appendChild(tr);
   });
 }
+
+const FMLA_MATRIX=[
+  {cat:'parental',label:'FT Parental — Birth (Capsule eligible)',
+   elig:'FMLA Notice: "You are eligible for FMLA leave." (Section 1 green)<br>WH-380-E attached — required for FMLA designation of recovery period<br>Cert deadline: 15 calendar days (shown in Notice Section 2)<br>Repayment Agreement sent<br>All steps shown normally',
+   noHrs:'FMLA Notice: "Not eligible — 1,250 hours not met"<br>WH-380-E still attached (for Sun Life STD — not for FMLA designation)<br>No FMLA designation, no cert required by FMLA<br>STD + state PFL steps still apply<br>Repayment Agreement still sent (Capsule benefit eligibility is separate from FMLA)',
+   noTen:'FMLA Notice: "Not eligible — 1-year service not met"<br>WH-380-E still attached (for STD)<br>Same as above — no FMLA job protection<br>Email body shows amber "not yet eligible" callout if also not Capsule eligible',
+   job:'FMLA eligible: 12 weeks job-protected leave. CFRA (CA) concurrent — broader protections. Not eligible: no FMLA job protection; employment at-will for duration of leave unless state law applies.'},
+  {cat:'parental',label:'FT Parental — Non-birth (Capsule eligible)',
+   elig:'FMLA Notice: "You are eligible." Section 2: no cert needed (bonding — no serious health condition cert required)<br>Proof of Bonding document action (not a medical cert)<br>Repayment Agreement sent',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>Section 2: no additional info needed<br>No cert required<br>Proof of Bonding still collected; state PFL steps still apply',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>Same as above',
+   job:'FMLA eligible: 12 weeks bonding leave job-protected. Not eligible: no FMLA protection; state leave laws may still apply (CA CFRA, CT FMLA, etc.).'},
+  {cat:'parental',label:'FT Parental — Birth or Non-birth (NOT Capsule eligible, &lt;6 months)',
+   elig:'Same as eligible FT parental above — FMLA notice and cert routing apply. Email: amber "not yet Capsule eligible" callout added before action steps.',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>Email amber callout: "not yet Capsule eligible"<br>STD + state PFL still available',
+   noTen:'FMLA Notice: "Not eligible — tenure" (likely <12 months also means <6 months Capsule)<br>Email amber callout: "not yet Capsule eligible"',
+   job:'PT or &lt;6-month FT: no FMLA job protection; Capsule benefit protection also absent.'},
+  {cat:'parental',label:'PT Parental — Birth (any state)',
+   elig:'FMLA Notice: "Eligible" — job protection confirmed<br>WH-380-E attached (required for FMLA designation of recovery period for PT FMLA-eligible birth parents)<br>Questionnaire: green callout showing confirmed eligibility<br>CA SDI + CA PFL (or state equivalent) steps shown',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>No WH-380-E (no FMLA designation)<br>Questionnaire: amber "unlikely to meet hours" callout<br>State PFL (no min-hours) still shown — available regardless of FMLA',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>No WH-380-E<br>State PFL still available<br>PWFA accommodation still applies for birth parents',
+   job:'FMLA eligible: 12 weeks job protection. Not eligible: no FMLA; CFRA (CA, 5+ employer) may still apply if hours threshold met.'},
+  {cat:'parental',label:'PT Parental — Non-birth (any state)',
+   elig:'FMLA Notice: "Eligible"<br>No cert (bonding leave — no medical cert for FMLA bonding)<br>Proof of Bonding still collected<br>State PFL (no min-hours) shown',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>Section 2: no cert needed<br>State PFL still available',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>State PFL still available',
+   job:'Same as PT birth above.'},
+  {cat:'medical',label:'FT Medical (own health condition, &gt;1 week)',
+   elig:'FMLA Notice: "Eligible"<br>Section 2: cert required — WH-380-E attached, 15-day deadline shown<br>Employee returns cert to People Ops for FMLA designation<br>Sun Life STD step shown (STD coordinates its own cert separately)',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>Section 2: no cert required for FMLA purposes<br>WH-380-E still attached (for STD documentation)<br>STD step still shown — STD eligibility is separate from FMLA',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>Same as above — WH-380-E for STD but no FMLA designation',
+   job:'FMLA eligible: up to 12 weeks job protection for serious health condition. Not eligible: no FMLA protection; employee may use STD/PTO but no guaranteed job reinstatement.'},
+  {cat:'medical',label:'PT Medical (own health condition, &gt;1 week)',
+   elig:'FMLA Notice: "Eligible" (if 1,250 hrs met)<br>ADA cert still sent (PT, no STD)<br>FMLA job protection available',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>ADA cert sent regardless<br>No FMLA job protection; ADA/accommodation still applies',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>ADA cert sent<br>PWFA may apply for pregnancy-related conditions',
+   job:'PT FMLA eligible: 12-week protection. Not eligible: ADA/accommodation only; no guaranteed reinstatement.'},
+  {cat:'caregiver',label:'FT Caregiver (qualifying family member)',
+   elig:'FMLA Notice: "Eligible"<br>Section 2: WH-380-F attached, cert required from family member\'s provider, 15-day deadline<br>State PFL step shown<br>FMLA covers spouse, child, parent',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>WH-380-F still attached (for state PFL documentation where applicable)<br>State PFL steps still shown — paid benefit is independent of FMLA',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>WH-380-F still attached<br>State PFL still available',
+   job:'FMLA eligible: 12 weeks job protection. CFRA (CA) covers broader family. Not eligible: state PFL pays but no guaranteed job protection unless state law applies (CA CFRA, CT FMLA, etc.).'},
+  {cat:'caregiver',label:'PT Caregiver (qualifying family member)',
+   elig:'FMLA Notice: "Eligible" (if 1,250 hrs met)<br>No WH-380-F attached for PT caregiver currently (gap — cert is sent for FT only)<br>State PFL (no min-hours) shown',
+   noHrs:'FMLA Notice: "Not eligible — hours"<br>State PFL still available with no minimum-hours requirement',
+   noTen:'FMLA Notice: "Not eligible — tenure"<br>State PFL still available',
+   job:'PT FMLA eligible: 12-week protection. Not eligible: state PFL pays (if applicable) but no FMLA job protection.'},
+];
+
+function buildFmla(f){
+  const tb=document.getElementById('fmb');tb.innerHTML='';
+  FMLA_MATRIX.filter(r=>f==='all'||r.cat===f).forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:500">${r.label}</td>`
+      +`<td style="font-size:11px;background:#f0fdf4">${r.elig}</td>`
+      +`<td style="font-size:11px;background:#fffbf0">${r.noHrs}</td>`
+      +`<td style="font-size:11px;background:#fffbf0">${r.noTen}</td>`
+      +`<td style="font-size:11px">${r.job}</td>`;
+    tb.appendChild(tr);
+  });
+}
+document.getElementById('ff').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;
+  document.querySelectorAll('#ff .fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');buildFmla(b.dataset.f);
+});
+buildFmla('all');
 
 buildMatrix('all');buildState('all');buildFederal();buildGaps();buildDocs();
 
